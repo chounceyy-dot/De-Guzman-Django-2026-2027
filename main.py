@@ -1,3 +1,4 @@
+
 # Class
 class Animal:
     # Class Attributes
@@ -31,8 +32,18 @@ class Animal:
         # 1. Add a checker if the given if param is valid.
         # 2. Add the actual name of the removed instance in the successful message.
 
-        Animal.animals = [x for x in Animal.animals if x.id != id]
-        print(f"Animal id {id} named is removed successfully.")
+        animal = None
+
+        for x in Animal.animals:
+            if x.id == id:
+                animal = x
+                break
+
+        if animal is None:
+            print(f"Animal id {id} does not exist.")
+        else:
+            Animal.animals = [x for x in Animal.animals if x.id != id]
+            print(f"Animal id {id} named {animal.name} is removed successfully.")
 
 
 # Class Instance (Class Object)
